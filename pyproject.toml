@@ -1,0 +1,10 @@
+[project]
+name = "mdtoc-refresh"
+version = "0.1.0"
+description = "Refresh Markdown tables of contents between marker comments."
+authors = [{ name = "Viktor Nyberg" }]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+mdtoc = "mdtoc.cli:main"
