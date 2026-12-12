@@ -44,6 +44,18 @@ class HeadingTests(unittest.TestCase):
         headings = collect_headings(text)
         self.assertEqual([h.title for h in headings], ['Real'])
 
+    def test_tilde_fence_is_ignored(self):
+        text = '''# Demo
+
+~~~md
+## Hidden
+~~~
+
+## Visible
+'''
+        headings = collect_headings(text)
+        self.assertEqual([h.title for h in headings], ['Visible'])
+
 
 class RenderTests(unittest.TestCase):
     def test_nested_items_are_indented(self):
@@ -66,6 +78,15 @@ class RefreshTextTests(unittest.TestCase):
             refresh_text('''# Demo
 
 ## Missing
+''')
+
+    def test_missing_end_marker_raises(self):
+        with self.assertRaises(TocError):
+            refresh_text('''# Demo
+
+<!-- toc -->
+
+## One
 ''')
 
 
